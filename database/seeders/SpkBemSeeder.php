@@ -1,0 +1,145 @@
+<?php
+ 
+namespace Database\Seeders;
+
+use App\Models\Alternatif;
+use App\Models\Kriteria;
+use App\Models\Nilai;
+use App\Models\Periode;
+use App\Models\User;
+use App\Models\Vote;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+
+class SpkBemSeeder extends Seeder
+{
+    public function run(): void
+    {
+        // 1. Create Admin
+        User::updateOrCreate(
+            ['username' => 'admin'],
+            [
+                'name' => 'Administrator SPK BEM',
+                'email' => 'admin@uhnp.ac.id',
+                'role' => 'admin',
+                'password' => Hash::make('password'),
+            ]
+        );
+
+        // 2. Create Active Periode
+        $periode = Periode::updateOrCreate(
+            ['nama' => 'Pemilihan Ketua BEM UHNP 2025/2026'],
+            [
+                'tahun' => '2025/2026',
+                'deskripsi' => 'Seleksi calon ketua Badan Eksekutif Mahasiswa (BEM) Universitas HKBP Nommensen Pematangsiantar (UHNP) menggunakan metode SAW.',
+                'status' => 'aktif',
+            ]
+        );
+
+        // 3. Create Kriterias
+        $kriterias = [
+            ['kode' => 'C1', 'nama' => 'Indeks Prestasi Kumulatif (IPK)', 'bobot' => 0.20, 'jenis' => 'benefit', 'deskripsi' => 'Nilai akademik mahasiswa'],
+            ['kode' => 'C2', 'nama' => 'Pengalaman Organisasi', 'bobot' => 0.20, 'jenis' => 'benefit', 'deskripsi' => 'Pengalaman aktif di organisasi kemahasiswaan'],
+            ['kode' => 'C3', 'nama' => 'Kemampuan Kepemimpinan', 'bobot' => 0.25, 'jenis' => 'benefit', 'deskripsi' => 'Penilaian panel terhadap kepemimpinan'],
+            ['kode' => 'C4', 'nama' => 'Kemampuan Komunikasi', 'bobot' => 0.15, 'jenis' => 'benefit', 'deskripsi' => 'Kemampuan public speaking dan komunikasi'],
+            ['kode' => 'C5', 'nama' => 'Kreativitas & Inovasi', 'bobot' => 0.10, 'jenis' => 'benefit', 'deskripsi' => 'Ide program kerja kreatif'],
+            ['kode' => 'C6', 'nama' => 'Jumlah Pelanggaran Tata Tertib', 'bobot' => 0.10, 'jenis' => 'cost', 'deskripsi' => 'Semakin sedikit pelanggaran semakin baik'],
+        ];
+
+        $kriteriaModels = [];
+        foreach ($kriterias as $k) {
+            $kriteriaModels[$k['kode']] = Kriteria::updateOrCreate(
+                ['periode_id' => $periode->id, 'kode' => $k['kode']],
+                array_merge($k, ['periode_id' => $periode->id])
+            );
+        }
+
+        // 4. Create Candidates (Alternatifs)
+        $calon = [
+            ['nama' => 'Elisabeth Sitanggang', 'nim' => '220701001', 'prodi' => 'Sistem Informasi', 'fakultas' => 'Ilmu Komputer', 'jabatan' => 'Calon Ketua BEM'],
+            ['nama' => 'Ravena Damanik', 'nim' => '220702015', 'prodi' => 'Teknik Informatika', 'fakultas' => 'Ilmu Komputer', 'jabatan' => 'Calon Ketua BEM'],
+            ['nama' => 'Monica Batubara', 'nim' => '220503022', 'prodi' => 'Manajemen', 'fakultas' => 'Ekonomi', 'jabatan' => 'Calon Ketua BEM'],
+            ['nama' => 'Novita Siagian', 'nim' => '220104008', 'prodi' => 'Hukum', 'fakultas' => 'Hukum & Ilmu Sosial', 'jabatan' => 'Calon Ketua BEM'],
+            ['nama' => 'Leony Sinaga', 'nim' => '220801033', 'prodi' => 'Pendidikan Bahasa Inggris', 'fakultas' => 'Keguruan & Ilmu Pendidikan', 'jabatan' => 'Calon Ketua BEM'],
+            ['nama' => 'Esther Rumahorbo', 'nim' => '220901001', 'prodi' => 'Akuntansi', 'fakultas' => 'Ekonomi', 'jabatan' => 'Calon Ketua BEM'],
+        ];
+
+        $alternatifModels = [];
+        foreach ($calon as $c) {
+            $alternatifModels[$c['nim']] = Alternatif::updateOrCreate(
+                ['periode_id' => $periode->id, 'nim' => $c['nim']],
+                array_merge($c, ['periode_id' => $periode->id])
+            );
+        }
+
+        // 5. Create Students for Voting simulation
+        $students = [
+            ['name' => 'Michael Sinaga', 'username' => 'michael', 'nim' => '220701002', 'vote_for' => '220701001', 'scores' => [3.70, 80, 85, 90, 80, 0]],
+            ['name' => 'Bryan Manalu', 'username' => 'bryan', 'nim' => '220701003', 'vote_for' => '220701001', 'scores' => [3.60, 85, 80, 85, 85, 0]],
+            ['name' => 'Albert Manalu', 'username' => 'albert', 'nim' => '220701004', 'vote_for' => '220702015', 'scores' => [3.50, 78, 85, 87, 80, 1]],
+            ['name' => 'Nahot Simanjuntak', 'username' => 'nahot', 'nim' => '220701005', 'vote_for' => '220503022', 'scores' => [3.72, 90, 92, 88, 85, 0]],
+            ['name' => 'Rahul Sinurat', 'username' => 'rahul', 'nim' => '220701006', 'vote_for' => '220901001', 'scores' => [3.65, 90, 90, 90, 80, 0]],
+            ['name' => 'Josua Hutahaean', 'username' => 'josua', 'nim' => '220701007', 'vote_for' => '220702015', 'scores' => [3.40, 75, 80, 85, 78, 2]],
+        ];
+
+        $kodeUrut = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6'];
+
+        foreach ($students as $s) {
+            $user = User::updateOrCreate(
+                ['username' => $s['username']],
+                [
+                    'name' => $s['name'],
+                    'email' => $s['username'] . '@uhnp.ac.id',
+                    'nim' => $s['nim'],
+                    'role' => 'mahasiswa',
+                    'password' => Hash::make('password'),
+                ]
+            );
+
+            // Record Vote
+            $targetAlt = $alternatifModels[$s['vote_for']];
+            Vote::create([
+                'user_id' => $user->id,
+                'alternatif_id' => $targetAlt->id,
+            ]);
+
+            // Record Nilai for this vote
+            foreach ($kodeUrut as $i => $kode) {
+                $nilai = $s['scores'][$i];
+                if ($kode === 'C6' && $nilai === 0) {
+                    $nilai = 0.5; // default penalty or small value to avoid 0 cost calculation issues
+                }
+                Nilai::create([
+                    'user_id' => $user->id,
+                    'alternatif_id' => $targetAlt->id,
+                    'kriteria_id' => $kriteriaModels[$kode]->id,
+                    'nilai' => $nilai,
+                ]);
+            }
+        }
+
+        // Add some default global (non-user) values so calculations are never empty/broken for alternatives that might not have votes
+        $defaultNilaiData = [
+            '220701001' => [3.65, 85, 88, 90, 82, 0.5],
+            '220702015' => [3.50, 78, 85, 87, 80, 1.0],
+            '220503022' => [3.72, 90, 92, 88, 85, 0.5],
+            '220104008' => [3.40, 75, 80, 85, 78, 2.0],
+            '220801033' => [3.58, 82, 86, 92, 88, 1.0],
+            '220901001' => [3.80, 88, 90, 85, 87, 0.5],
+        ];
+
+        foreach ($defaultNilaiData as $nim => $scores) {
+            $alt = $alternatifModels[$nim];
+            foreach ($kodeUrut as $i => $kode) {
+                Nilai::updateOrCreate(
+                    [
+                        'user_id' => null,
+                        'alternatif_id' => $alt->id,
+                        'kriteria_id' => $kriteriaModels[$kode]->id,
+                    ],
+                    ['nilai' => $scores[$i]]
+                );
+            }
+        }
+    }
+}
