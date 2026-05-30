@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('prodi');
             $table->string('fakultas')->nullable();
             $table->string('jabatan')->nullable();
+            $table->string('foto')->nullable();
             $table->timestamps();
         });
     }

@@ -15,6 +15,7 @@ class Alternatif extends Model
         'prodi',
         'fakultas',
         'jabatan',
+        'foto',
     ];
 
     public function periode(): BelongsTo

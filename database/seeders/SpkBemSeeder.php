@@ -80,6 +80,14 @@ class SpkBemSeeder extends Seeder
             ['name' => 'Nahot Simanjuntak', 'username' => 'nahot', 'nim' => '220701005', 'vote_for' => '220503022', 'scores' => [3.72, 90, 92, 88, 85, 0]],
             ['name' => 'Rahul Sinurat', 'username' => 'rahul', 'nim' => '220701006', 'vote_for' => '220901001', 'scores' => [3.65, 90, 90, 90, 80, 0]],
             ['name' => 'Josua Hutahaean', 'username' => 'josua', 'nim' => '220701007', 'vote_for' => '220702015', 'scores' => [3.40, 75, 80, 85, 78, 2]],
+            ['name' => 'Ravalona Manihuruk', 'username' => 'ravalona', 'nim' => '220701008', 'vote_for' => '220104008', 'scores' => [3.55, 78, 80, 82, 85, 0]],
+            ['name' => 'Stefani Silalahi', 'username' => 'stefani', 'nim' => '220701009', 'vote_for' => '220801033', 'scores' => [3.60, 80, 85, 80, 82, 1]],
+            ['name' => 'Pretty Tampubolon', 'username' => 'pretty', 'nim' => '220701010', 'vote_for' => '220701001', 'scores' => [3.68, 82, 88, 85, 88, 0]],
+            ['name' => 'Deli Nainggolan', 'username' => 'deli', 'nim' => '220701011', 'vote_for' => '220702015', 'scores' => [3.50, 75, 82, 80, 75, 1]],
+            ['name' => 'Joanda Nainggolan', 'username' => 'joanda', 'nim' => '220701012', 'vote_for' => '220503022', 'scores' => [3.75, 88, 90, 85, 80, 0]],
+            ['name' => 'Angel Simatupang', 'username' => 'angel', 'nim' => '220701013', 'vote_for' => '220901001', 'scores' => [3.70, 85, 85, 88, 85, 0]],
+            ['name' => 'Serenita Silalahi', 'username' => 'serenita', 'nim' => '220701014', 'vote_for' => '220701001', 'scores' => [3.62, 80, 80, 82, 80, 0]],
+            ['name' => 'Irene Sinaga', 'username' => 'irene', 'nim' => '220701015', 'vote_for' => '220901001', 'scores' => [3.80, 92, 90, 92, 90, 0]],
         ];
 
         $kodeUrut = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6'];

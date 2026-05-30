@@ -18,12 +18,19 @@
     <div class="table-responsive">
         <table class="table table-hover mb-0">
             <thead class="table-light">
-                <tr><th>No</th><th>Nama</th><th>NIM</th><th>Prodi</th><th>Fakultas</th><th>Aksi</th></tr>
+                <tr><th>No</th><th>Foto</th><th>Nama</th><th>NIM</th><th>Prodi</th><th>Fakultas</th><th>Aksi</th></tr>
             </thead>
             <tbody>
                 @forelse($alternatifs as $i => $a)
                 <tr>
                     <td>{{ $alternatifs->firstItem() + $i }}</td>
+                    <td>
+                        @if($a->foto)
+                            <img src="{{ asset($a->foto) }}" alt="{{ $a->nama }}" class="rounded-circle border" style="width: 40px; height: 40px; object-fit: cover;">
+                        @else
+                            <img src="https://ui-avatars.com/api/?name={{ urlencode($a->nama) }}&background=008fd5&color=fff&size=40" class="rounded-circle" style="width: 40px; height: 40px;" alt="{{ $a->nama }}">
+                        @endif
+                    </td>
                     <td><strong>{{ $a->nama }}</strong></td>
                     <td>{{ $a->nim }}</td>
                     <td>{{ $a->prodi }}</td>
@@ -37,7 +44,7 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="6" class="text-center text-muted py-4">Belum ada alternatif</td></tr>
+                <tr><td colspan="7" class="text-center text-muted py-4">Belum ada alternatif</td></tr>
                 @endforelse
             </tbody>
         </table>

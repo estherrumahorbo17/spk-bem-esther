@@ -41,7 +41,15 @@ class AlternatifController extends Controller
             'prodi' => ['required', 'string', 'max:255'],
             'fakultas' => ['nullable', 'string', 'max:255'],
             'jabatan' => ['nullable', 'string', 'max:255'],
+            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
         ]);
+
+        if ($request->hasFile('foto')) {
+            $file = $request->file('foto');
+            $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('uploads/kandidat'), $filename);
+            $data['foto'] = 'uploads/kandidat/' . $filename;
+        }
 
         Alternatif::create($data);
 
@@ -65,7 +73,18 @@ class AlternatifController extends Controller
             'prodi' => ['required', 'string', 'max:255'],
             'fakultas' => ['nullable', 'string', 'max:255'],
             'jabatan' => ['nullable', 'string', 'max:255'],
+            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
         ]);
+
+        if ($request->hasFile('foto')) {
+            if ($alternatif->foto && file_exists(public_path($alternatif->foto))) {
+                @unlink(public_path($alternatif->foto));
+            }
+            $file = $request->file('foto');
+            $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('uploads/kandidat'), $filename);
+            $data['foto'] = 'uploads/kandidat/' . $filename;
+        }
 
         $alternatif->update($data);
 
@@ -76,6 +95,11 @@ class AlternatifController extends Controller
     public function destroy(Alternatif $alternatif)
     {
         $periodeId = $alternatif->periode_id;
+
+        if ($alternatif->foto && file_exists(public_path($alternatif->foto))) {
+            @unlink(public_path($alternatif->foto));
+        }
+
         $alternatif->delete();
 
         return redirect()->route('alternatif.index', ['periode_id' => $periodeId])

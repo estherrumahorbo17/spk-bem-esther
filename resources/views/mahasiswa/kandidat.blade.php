@@ -27,7 +27,11 @@
                         </span>
 
                         <div class="mx-auto rounded-circle overflow-hidden mb-3 border border-3 border-light shadow-sm" style="width: 100px; height: 100px;">
-                            <img src="https://ui-avatars.com/api/?name={{ urlencode($alt->nama) }}&background=008fd5&color=fff&size=100" class="w-100 h-100 object-fit-cover" alt="{{ $alt->nama }}">
+                            @if($alt->foto)
+                                <img src="{{ asset($alt->foto) }}" class="w-100 h-100 object-fit-cover" alt="{{ $alt->nama }}">
+                            @else
+                                <img src="https://ui-avatars.com/api/?name={{ urlencode($alt->nama) }}&background=008fd5&color=fff&size=100" class="w-100 h-100 object-fit-cover" alt="{{ $alt->nama }}">
+                            @endif
                         </div>
                         <h5 class="fw-bold text-dark mb-1">{{ $alt->nama }}</h5>
                         <p class="text-muted small mb-0">{{ $alt->prodi }} ({{ $alt->nim }})</p>
@@ -111,7 +115,11 @@
                             </div>
                             <div class="modal-body text-center p-4">
                                 <div class="mx-auto rounded-circle overflow-hidden mb-3 border border-3 border-light shadow-sm" style="width: 120px; height: 120px;">
-                                    <img src="https://ui-avatars.com/api/?name={{ urlencode($alt->nama) }}&background=008fd5&color=fff&size=120" class="w-100 h-100 object-fit-cover" alt="{{ $alt->nama }}">
+                                    @if($alt->foto)
+                                        <img src="{{ asset($alt->foto) }}" class="w-100 h-100 object-fit-cover" alt="{{ $alt->nama }}">
+                                    @else
+                                        <img src="https://ui-avatars.com/api/?name={{ urlencode($alt->nama) }}&background=008fd5&color=fff&size=120" class="w-100 h-100 object-fit-cover" alt="{{ $alt->nama }}">
+                                    @endif
                                 </div>
                                 <h4 class="fw-bold text-dark mb-1">{{ $alt->nama }}</h4>
                                 <p class="text-secondary small mb-3">{{ $alt->nim }} | {{ $alt->prodi }}</p>
