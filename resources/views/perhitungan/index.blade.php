@@ -6,34 +6,41 @@
         <h4 class="mb-0">Perhitungan Metode SAW</h4>
         <small class="text-muted">Simple Additive Weighting — Normalisasi &amp; Pembobotan</small>
     </div>
-    <form method="GET">
-        <select name="periode_id" class="form-select form-select-sm" onchange="this.form.submit()">
-            @foreach($periodes as $p)
-                <option value="{{ $p->id }}" {{ $periodeAktif && $periodeAktif->id == $p->id ? 'selected' : '' }}>{{ $p->nama }}</option>
-            @endforeach
-        </select>
-    </form>
+    <div class="d-flex align-items-center gap-2">
+        @if($hasil && !isset($hasil['pesan']))
+            <a href="{{ route('perhitungan.cetak', ['periode_id' => $periodeAktif->id]) }}" target="_blank" class="btn btn-sm btn-uhnp fw-bold">
+                <i class="bi bi-printer-fill me-1"></i> Cetak Laporan Resmi
+            </a>
+        @endif
+        <form method="GET">
+            <select name="periode_id" class="form-select form-select-sm" onchange="this.form.submit()">
+                @foreach($periodes as $p)
+                    <option value="{{ $p->id }}" {{ $periodeAktif && $periodeAktif->id == $p->id ? 'selected' : '' }}>{{ $p->nama }}</option>
+                @endforeach
+            </select>
+        </form>
+    </div>
 </div>
 
 @if(!$hasil)
 <div class="alert alert-info">Pilih periode untuk melihat perhitungan.</div>
-@elseif($hasil['pesan'])
+@elseif(isset($hasil['pesan']))
 <div class="alert alert-warning"><i class="bi bi-exclamation-triangle me-2"></i>{{ $hasil['pesan'] }}</div>
 @else
 
 {{-- Ranking --}}
 <div class="card border-0 shadow-sm mb-4">
     <div class="card-header bg-white">
-        <h5 class="mb-0 text-success"><i class="bi bi-trophy-fill me-2"></i> Hasil Ranking (Nilai Preferensi Vi)</h5>
+        <h5 class="mb-0 text-dark fw-bold"><i class="bi bi-trophy-fill me-2 text-warning"></i> Hasil Peringkat Kelayakan Akhir (SAW)</h5>
     </div>
     <div class="table-responsive">
         <table class="table table-hover mb-0">
-            <thead class="table-success">
-                <tr><th>Rank</th><th>Nama Calon</th><th>NIM</th><th>Prodi</th><th>Vi</th><th>Keterangan</th></tr>
+            <thead class="table-saw text-white">
+                <tr><th>Rank</th><th>Nama Calon</th><th>NIM</th><th>Prodi</th><th>Nilai Preferensi (Vi)</th><th>Keterangan</th></tr>
             </thead>
             <tbody>
                 @foreach($hasil['ranking'] as $row)
-                <tr class="{{ $row['rank'] === 1 ? 'table-warning' : '' }}">
+                <tr class="{{ $row['rank'] === 1 ? 'table-primary border-start border-3 border-primary' : '' }}" style="{{ $row['rank'] === 1 ? 'background-color: rgba(0, 143, 213, 0.05);' : '' }}">
                     <td><span class="rank-badge rank-{{ min($row['rank'], 3) }}">{{ $row['rank'] }}</span></td>
                     <td><strong>{{ $row['alternatif']->nama }}</strong></td>
                     <td>{{ $row['alternatif']->nim }}</td>
@@ -41,7 +48,9 @@
                     <td><strong>{{ number_format($row['nilai'], 6) }}</strong></td>
                     <td>
                         @if($row['rank'] === 1)
-                            <span class="badge bg-success">Terpilih / Terbaik</span>
+                            <span class="badge bg-success">Rekomendasi Terbaik</span>
+                        @else
+                            -
                         @endif
                     </td>
                 </tr>

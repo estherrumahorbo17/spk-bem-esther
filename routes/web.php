@@ -43,5 +43,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/nilai', [NilaiController::class, 'index'])->name('nilai.index');
     Route::post('/nilai', [NilaiController::class, 'store'])->name('nilai.store');
 
+    Route::get('/perhitungan/cetak', [PerhitunganController::class, 'cetak'])->name('perhitungan.cetak');
     Route::get('/perhitungan', [PerhitunganController::class, 'index'])->name('perhitungan.index');
 });

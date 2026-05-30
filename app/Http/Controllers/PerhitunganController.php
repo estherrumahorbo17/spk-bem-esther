@@ -23,4 +23,16 @@ class PerhitunganController extends Controller
 
         return view('perhitungan.index', compact('periodes', 'periodeAktif', 'hasil'));
     }
+
+    public function cetak(Request $request): View
+    {
+        $periodeId = $request->get('periode_id');
+        $periodeAktif = $periodeId
+            ? Periode::find($periodeId)
+            : Periode::where('status', 'aktif')->latest()->first();
+
+        $hasil = $periodeAktif ? $this->sawService->hitung($periodeAktif) : null;
+
+        return view('perhitungan.cetak', compact('periodeAktif', 'hasil'));
+    }
 }

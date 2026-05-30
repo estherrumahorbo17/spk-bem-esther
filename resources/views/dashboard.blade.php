@@ -118,9 +118,28 @@
 
 <!-- Table Rank BEM -->
 @if($hasil && $hasil['lengkap'])
+<!-- Highlight Pemenang SAW Card -->
+<div class="card border-0 shadow-sm mb-4" style="background: linear-gradient(135deg, var(--uhnp-blue) 0%, var(--uhnp-blue-dark) 100%); color: white; border-radius: 12px;">
+    <div class="card-body p-4 d-flex align-items-center flex-wrap gap-4">
+        <div class="bg-white bg-opacity-20 rounded-circle d-flex align-items-center justify-content-center" style="width: 80px; height: 80px; font-size: 2.5rem; flex-shrink: 0;">
+            <i class="bi bi-trophy-fill text-warning"></i>
+        </div>
+        <div class="flex-grow-1">
+            <span class="badge bg-warning text-dark fw-bold mb-2 px-3 py-1.5" style="font-size: 0.75rem; border-radius: 6px;">REKOMENDASI UTAMA (PERINGKAT 1 SAW)</span>
+            <h3 class="fw-bold mb-1">{{ $hasil['ranking'][0]['alternatif']->nama }}</h3>
+            <p class="mb-0 small text-white-50">NIM: {{ $hasil['ranking'][0]['alternatif']->nim }} | Prodi: {{ $hasil['ranking'][0]['alternatif']->prodi }} | Nilai Kelayakan SAW (Vi): <strong class="text-white">{{ number_format($hasil['ranking'][0]['nilai'], 6) }}</strong></p>
+        </div>
+        <div class="text-md-end">
+            <a href="{{ route('perhitungan.index') }}" class="btn btn-light text-primary fw-bold px-4 py-2" style="border-radius: 8px;">
+                Lihat Analisis Detail <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
 <div class="card border-0 shadow-sm">
     <div class="card-header bg-white d-flex justify-content-between align-items-center border-0 py-3">
-        <h5 class="mb-0 fw-bold"><i class="bi bi-trophy me-2 text-warning"></i> Ranking Hasil Akhir Perhitungan SAW</h5>
+        <h5 class="mb-0 fw-bold"><i class="bi bi-list-stars me-2 text-warning"></i> Rincian Peringkat Hasil Perhitungan SAW</h5>
         <a href="{{ route('perhitungan.index') }}" class="btn btn-sm btn-uhnp">Detail Perhitungan</a>
     </div>
     <div class="card-body p-0">
