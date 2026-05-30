@@ -104,4 +104,18 @@ class MahasiswaController extends Controller
 
         return view('mahasiswa.profil', compact('user', 'myVote'));
     }
+
+    public function resetVote()
+    {
+        $user = Auth::user();
+
+        // Delete user's vote
+        Vote::where('user_id', $user->id)->delete();
+
+        // Delete user's scores
+        Nilai::where('user_id', $user->id)->delete();
+
+        return redirect()->route('mahasiswa.dashboard')
+            ->with('success', 'Pilihan suara Anda berhasil dibatalkan. Anda sekarang dapat memilih kembali!');
+    }
 }

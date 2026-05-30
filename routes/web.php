@@ -30,6 +30,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/beranda', [MahasiswaController::class, 'dashboard'])->name('mahasiswa.dashboard');
     Route::get('/kandidat', [MahasiswaController::class, 'kandidat'])->name('mahasiswa.kandidat');
     Route::post('/kandidat/{alternatif}/vote', [MahasiswaController::class, 'vote'])->name('mahasiswa.vote');
+    Route::post('/mahasiswa/reset-vote', [MahasiswaController::class, 'resetVote'])->name('mahasiswa.reset-vote');
     Route::get('/profil', [MahasiswaController::class, 'profil'])->name('mahasiswa.profil');
 
     // Admin routes

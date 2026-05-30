@@ -52,14 +52,22 @@
 
                 <h6 class="fw-bold text-dark border-bottom pb-2 mb-3"><i class="bi bi-envelope-open-fill me-2 text-secondary"></i> Status Partisipasi Voting</h6>
                 
-                <div class="d-flex align-items-center gap-3 bg-light p-3 rounded-3">
+                <div class="d-flex align-items-center gap-3 bg-light p-3 rounded-3 flex-wrap">
                     @if($myVote)
-                        <div class="icon bg-success text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; font-size: 1.5rem;">
+                        <div class="icon bg-success text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; font-size: 1.5rem; flex-shrink: 0;">
                             <i class="bi bi-check-circle-fill"></i>
                         </div>
-                        <div>
+                        <div class="flex-grow-1">
                             <div class="fw-bold text-success">Sudah Memilih</div>
                             <div class="text-muted small">Anda telah memilih kandidat: <strong class="text-dark">{{ $myVote->alternatif->nama }}</strong> pada {{ $myVote->created_at->translatedFormat('d F Y, H:i') }}</div>
+                        </div>
+                        <div class="text-end">
+                            <form action="{{ route('mahasiswa.reset-vote') }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin membatalkan pilihan suara Anda?')">
+                                @csrf
+                                <button type="submit" class="btn btn-sm btn-outline-danger fw-bold rounded-3">
+                                    <i class="bi bi-trash3-fill me-1"></i> Batal Memilih
+                                </button>
+                            </form>
                         </div>
                     @else
                         <div class="icon bg-warning text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; font-size: 1.5rem;">
