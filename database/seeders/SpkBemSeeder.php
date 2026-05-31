@@ -88,6 +88,22 @@ class SpkBemSeeder extends Seeder
             ['name' => 'Angel Simatupang', 'username' => 'angel', 'nim' => '220701013', 'vote_for' => '220901001', 'scores' => [3.70, 85, 85, 88, 85, 0]],
             ['name' => 'Serenita Silalahi', 'username' => 'serenita', 'nim' => '220701014', 'vote_for' => '220701001', 'scores' => [3.62, 80, 80, 82, 80, 0]],
             ['name' => 'Irene Sinaga', 'username' => 'irene', 'nim' => '220701015', 'vote_for' => '220901001', 'scores' => [3.80, 92, 90, 92, 90, 0]],
+            ['name' => 'Samuel Nainggolan', 'username' => 'samuel', 'nim' => '220701016', 'vote_for' => '220701001', 'scores' => [3.71, 82, 85, 88, 82, 0]],
+            ['name' => 'Daniel Sitorus', 'username' => 'daniel', 'nim' => '220701017', 'vote_for' => '220702015', 'scores' => [3.45, 76, 80, 84, 78, 1]],
+            ['name' => 'Andreas Pakpahan', 'username' => 'andreas', 'nim' => '220701018', 'vote_for' => '220503022', 'scores' => [3.65, 85, 88, 85, 82, 0]],
+            ['name' => 'Yohana Hutapea', 'username' => 'yohana', 'nim' => '220701019', 'vote_for' => '220104008', 'scores' => [3.58, 80, 82, 84, 80, 0]],
+            ['name' => 'Debora Simanjuntak', 'username' => 'debora', 'nim' => '220701020', 'vote_for' => '220801033', 'scores' => [3.62, 82, 86, 88, 85, 0]],
+            ['name' => 'Ester Napitupulu', 'username' => 'estern', 'nim' => '220701021', 'vote_for' => '220901001', 'scores' => [3.78, 90, 88, 90, 88, 0]],
+            ['name' => 'Ronaldo Marpaung', 'username' => 'ronaldo', 'nim' => '220701022', 'vote_for' => '220702015', 'scores' => [3.48, 75, 78, 82, 75, 1]],
+            ['name' => 'Dian Lestari', 'username' => 'dian', 'nim' => '220701023', 'vote_for' => '220503022', 'scores' => [3.70, 88, 90, 86, 84, 0]],
+            ['name' => 'Budi Santoso', 'username' => 'budi', 'nim' => '220701024', 'vote_for' => '220701001', 'scores' => [3.65, 84, 82, 85, 80, 0]],
+            ['name' => 'Siti Rahma', 'username' => 'siti', 'nim' => '220701025', 'vote_for' => '220901001', 'scores' => [3.72, 86, 85, 88, 84, 0]],
+            ['name' => 'Hendra Wijaya', 'username' => 'hendra', 'nim' => '220701026', 'vote_for' => '220104008', 'scores' => [3.52, 78, 80, 82, 78, 0]],
+            ['name' => 'Melani Siregar', 'username' => 'melani', 'nim' => '220701027', 'vote_for' => '220801033', 'scores' => [3.60, 82, 84, 86, 82, 0]],
+            ['name' => 'Roni Tambunan', 'username' => 'roni', 'nim' => '220701028', 'vote_for' => '220701001', 'scores' => [3.68, 85, 84, 88, 85, 0]],
+            ['name' => 'Gaby Hutabarat', 'username' => 'gaby', 'nim' => '220701029', 'vote_for' => '220503022', 'scores' => [3.74, 90, 92, 90, 86, 0]],
+            ['name' => 'Herianto Gultom', 'username' => 'herianto', 'nim' => '220701030', 'vote_for' => '220901001', 'scores' => [3.69, 84, 86, 85, 82, 0]],
+            ['name' => 'Novianti Lumbantoruan', 'username' => 'noviantil', 'nim' => '220701031', 'vote_for' => '220702015', 'scores' => [3.54, 78, 82, 80, 76, 1]],
         ];
 
         $kodeUrut = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6'];
